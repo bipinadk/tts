@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Disposable Notepad</title>
+    <style>
+        body { 
+            font-family: system-ui, -apple-system, sans-serif; 
+            max-width: 800px; 
+            margin: 40px auto; 
+            padding: 20px; 
+            background: #fdfdfd; 
+        }
+        #editor { 
+            font-size: 1.5rem; 
+            line-height: 1.6; 
+            outline: none; 
+            min-height: 80vh; 
+        }
+    </style>
+</head>
+<body onload="document.getElementById('editor').focus()">
+
+    <div id="editor" contenteditable="true" spellcheck="false">Paste text here...</div>
+
+    <script>
+        const editor = document.getElementById('editor');
+        let placeholderActive = true;
+
+        editor.addEventListener('input', function() {
+            if (placeholderActive && editor.innerText.trim() !== '') {
+                editor.innerHTML = '';   // Clear placeholder on first real input
+                placeholderActive = false;
+            }
+        });
+    </script>
+
+</body>
+</html>
